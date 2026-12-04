@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a171b">
+  <meta name="description" content="双柱竞技场中的三人回合对决：每次选择一人，使用独立的3点费用，以技能与冷却进行攻守交换。">
+  <title>问招 · 三人回合竞技</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./combat-motion.css">
+  <link rel="stylesheet" href="./tactics.css">
+  <link rel="stylesheet" href="./spatial.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="mobile-topbar" aria-label="竞技场工具">
+      <strong>问招</strong><span id="mobile-round-hint">三人竞技</span>
+      <nav><button id="mobile-team-button">队伍</button><button id="mobile-log-button">战报</button><button id="mobile-menu-button">设置</button></nav>
+    </header>
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="问招首页"><span class="brand-mark">招</span><span><strong>问招</strong><small>三人 · 回合竞技</small></span></a>
+      <div class="header-center">一人行动，三费取舍。</div>
+      <nav class="header-actions" aria-label="游戏设置">
+        <a class="text-button" href="./">个人时钟版</a>
+        <button class="text-button" id="rules-button"><span class="small-icon">?</span>玩法</button>
+        <button class="text-button" id="sound-button" aria-pressed="false">音效：关</button>
+        <button class="text-button" id="motion-speed-button" aria-pressed="false" title="切换动作与轮次提示的播放速度">动画：标准</button>
+        <button class="outline-button" id="restart-button">重新开始</button>
+      </nav>
+    </header>
+    <section class="intro-strip">
+      <div class="intro-copy"><h1>先想好，<em>这一人怎么出招。</em></h1></div>
+      <div class="mode-switch" role="group" aria-label="开局模式"><button id="mode-guided" class="active">引导对局</button><button id="mode-joint">费用练习</button><button id="mode-standard">完整对局</button></div>
+    </section>
+    <main class="game-layout">
+      <section class="main-column" aria-label="竞技场">
+        <div class="arena-panel">
+          <div class="arena-topbar">
+            <div class="round-block"><span>ROUND</span><strong id="round-number">01</strong></div>
+            <div class="turn-block"><strong id="turn-label">你的行动</strong><span id="turn-detail">选择一名尚未行动的角色</span></div>
+            <div id="activation-track" class="activation-track" aria-label="本轮行动情况"></div>
+          </div>
+          <div class="battlefield-wrap">
+            <div class="stage-heading"><span>双柱竞技场 · 独立站位</span><button id="links-button" class="text-button" aria-pressed="true">治疗连线：开</button></div>
+            <div id="action-ribbon" class="action-ribbon" data-side="player" role="status" aria-live="polite"><span class="ribbon-label">我方</span><span class="ribbon-text">选择一名角色开始行动</span></div>
+            <div class="board-shell"><div id="board" class="board" role="grid" aria-label="九列七行的竞技场，E2 与 E6 为石柱"></div><svg id="connection-layer" class="connection-layer" aria-hidden="true"></svg><div id="motion-layer" class="motion-layer" aria-hidden="true"></div><div id="combat-cue" class="combat-cue" aria-hidden="true" hidden></div><div id="round-overlay" class="round-overlay" aria-hidden="true" hidden></div><div id="floating-effects" class="floating-effects" aria-hidden="true"></div></div>
+            <div class="board-legend"><span><i class="legend-square ally"></i>我方</span><span><i class="legend-square foe"></i>对手</span><span><i class="legend-square range"></i><span id="legend-context">可移动位置</span></span></div>
+            <div id="position-preview" class="position-preview" aria-live="polite"></div>
+          </div>
+          <div id="coach" class="coach" aria-live="polite"><span class="coach-symbol">策</span><div><strong id="coach-title">一人行动，连续出招。</strong><p id="coach-text">组合输出、保护与治疗，分配当前角色的费用。</p></div></div>
+        </div>
+      </section>
+      <aside class="control-column" aria-label="角色操作">
+        <section class="action-panel" aria-label="角色技能">
+          <div id="actor-tabs" class="actor-tabs" role="group" aria-label="选择行动角色"></div>
+          <div class="action-header"><div id="selected-identity" class="selected-identity"></div><div id="points-meter" class="points-meter"><span id="points-label">本次可用</span><strong id="points-value">3 / 3</strong><div id="points-pips" class="points-pips" aria-hidden="true"></div></div></div>
+          <div class="action-controls"><button id="move-button" class="outline-button">移动 · 2 格</button><span class="move-note">第一招前 · 确认即生效 · 不耗费</span></div>
+          <div id="skill-list" class="skill-list"></div>
+          <div id="action-hint" class="action-hint">选择技能，再选择目标。</div>
+          <div id="selection-empty" class="selection-empty">点击技能查看详情与目标</div>
+          <div id="target-preview" class="target-preview" hidden></div>
+          <div class="action-end"><button id="end-action-button" class="outline-button full-width">结束此人行动</button><small>费用仅供本人本次使用 · 结束后不保留</small></div>
+          <div class="mobile-selection-bar"><div id="mobile-selection-summary" aria-live="polite"></div><button id="mobile-skill-info" class="text-button">详情</button><button id="mobile-clear-selection" class="text-button" hidden>取消</button></div>
+          <div class="mobile-action-bar" aria-label="当前角色操作"><button id="mobile-move-button" class="outline-button">移动</button><button id="mobile-primary-button" class="primary-button" disabled>选择技能</button><button id="mobile-end-button" class="outline-button">结束</button></div>
+        </section>
+      </aside>
+      <section class="team-overview" aria-label="双方队伍状态">
+        <section class="team-panel player-panel"><div class="panel-heading"><h2><span class="team-line ally"></span>我方小队</h2><span class="team-note">每人每轮一次行动</span></div><div id="player-roster" class="roster"></div></section>
+        <section class="team-panel enemy-panel"><div class="panel-heading"><h2><span class="team-line foe"></span>对手小队</h2><span class="team-note">点击查看技能</span></div><div id="enemy-roster" class="roster"></div></section>
+        <div id="enemy-inspect" class="enemy-inspect" hidden></div>
+      </section>
+      <details class="log-panel"><summary><span>交锋记录</span><small id="log-count">0 条</small></summary><div id="battle-log" class="battle-log" role="log" aria-live="polite"></div></details>
+    </main>
+    <footer class="app-footer"><span>独立玩法原型 · 原创简化角色与规则</span><span>无倒计时 · 冷却公开 · 无随机命中</span></footer>
+  </div>
+  <dialog id="mobile-menu-dialog" class="modal mobile-sheet">
+    <header><h2>对局设置</h2><button class="text-button" data-close-dialog="mobile-menu-dialog">关闭</button></header>
+    <div class="mobile-menu-section"><h3>开局模式</h3><div class="mobile-mode-options"><button data-mobile-mode="guided">引导对局</button><button data-mobile-mode="joint">费用练习</button><button data-mobile-mode="standard">完整对局</button></div><p>切换模式会重新开始。</p></div>
+    <div class="mobile-menu-grid"><button id="mobile-speed-button">动画：标准</button><button id="mobile-sound-button">音效：关</button><button id="mobile-links-button">治疗连线：开</button><button id="mobile-rules-button">查看玩法</button></div>
+    <button id="mobile-restart-button" class="outline-button full-width">重新开始本局</button>
+    <a href="./" class="outline-button full-width" style="display:block;text-align:center;margin-top:12px">试玩个人时钟版</a>
+  </dialog>
+  <dialog id="mobile-info-dialog" class="modal mobile-sheet"><header><h2 id="mobile-info-title">队伍状态</h2><button class="text-button" data-close-dialog="mobile-info-dialog">关闭</button></header><div id="mobile-info-content"></div></dialog>
+  <dialog id="rules-dialog" class="modal rules-modal">
+    <form method="dialog"><button class="modal-close" aria-label="关闭玩法">×</button></form>
+    <span class="eyebrow">双柱竞技场 · 费用与冷却</span><h2>轮到你，选择一人出招。</h2>
+    <p id="rules-intro" class="modal-lead">每次只控制一名角色。可以使用多个技能，费用耗尽或主动结束后，轮到对手选择一人。</p>
+    <div class="rule-grid">
+      <div><b id="rules-budget-title">个人费用</b><p>费用仅属于这名角色的本次行动，不与队友共享，也不累计。每名角色每轮有一次行动机会，双方每轮先手交替。</p></div>
+      <div><b id="rules-cost-title">连招与爆发配合</b><p id="rules-cost-copy">连用低费技能，或用爆发配合补刀、保护。每招按自己的冷却恢复。</p></div>
+      <div><b>确认移动，立即生效</b><p id="rules-movement-copy">确认移动后位置立即改变，并开启、锁定此人的本次行动；之后可以施放技能或结束行动。</p></div>
+      <div><b>保护覆盖对手行动</b><p id="rules-protection-copy">铁衣与护持取较高减伤，持续到施法者下次行动开始。灵盾吸收伤害，战意强化下一击。</p></div>
+      <div><b>控制与治疗</b><p id="rules-control-copy">封招减少下次行动费用，归元返还被扣费用。净化解除负面状态，治疗与急救恢复生命。</p></div>
+      <div><b>持续伤害</b><p id="rules-dot-copy">蚀灵在命中后附加轮末伤害，重复施加刷新，不叠层。净化可以解除。</p></div>
+      <div><b>绕柱与接应</b><p id="rules-range-copy">石柱阻挡移动和视线。实线表示医师可以治疗的位置。</p></div>
+      <div><b>胜负与决胜</b><p id="rules-finale-copy">击倒全部对手获胜。决胜阶段直接攻击按技能费用增加伤害。</p></div>
+    </div><button class="primary-button full-width" id="close-rules">进入竞技场</button>
+  </dialog>
+  <dialog id="end-dialog" class="modal end-modal"><span class="eyebrow">MATCH COMPLETE</span><div id="result-icon" class="result-icon"></div><h2 id="result-title">对局结束</h2><p id="result-subtitle" class="modal-lead"></p><div id="result-stats" class="result-stats"></div><div id="result-lesson" class="result-lesson"></div><div class="reaction-choice"><button id="play-again" class="primary-button">再来一局</button><button id="review-game" class="outline-button">回看战局</button></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

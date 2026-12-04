@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121e2c">
+  <meta name="description" content="名剑棋：三人竞技，或选一个心法，与两名队友挑战九老洞岑伤。">
+  <title>名剑棋</title>
+  <link rel="stylesheet" href="./combat-motion.css">
+  <link rel="stylesheet" href="./clock.css">
+  <link rel="stylesheet" href="./mingjian.css">
+  <link rel="stylesheet" href="./arena-scene.css">
+  <link rel="stylesheet" href="./pve.css">
+  <link rel="stylesheet" href="./talents.css">
+  <link rel="stylesheet" href="./tutorial.css">
+</head>
+<body>
+  <div id="clock-app" class="clock-app">
+    <header class="clock-header">
+      <a class="clock-brand" href="./" aria-label="名剑棋首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 20 9 18 21h-4L12 9Z"/><path d="m8 21 8 2 8-2M16 23v5M13 28h6"/></svg></span><strong>名剑棋</strong></a>
+      <nav class="header-tools" aria-label="游戏工具">
+        <button id="rules-button" class="quiet-button">玩法</button>
+        <button id="log-button" class="quiet-button">记录</button>
+        <button id="menu-button" class="quiet-button" aria-label="打开对局设置">设置</button>
+      </nav>
+    </header>
+
+    <section class="clock-scoreboard" aria-label="双方存活人数">
+      <div class="score-team player"><span>我方</span><strong id="player-score">3人</strong><span class="score-track" aria-hidden="true"><i></i></span></div>
+      <div class="clock-progress"><span id="mode-name" hidden></span><span id="goal-note" class="goal-note">击倒敌方输出</span><span id="tick-value" class="current-tick">第0刻</span></div>
+      <div class="score-team enemy"><strong id="enemy-score">3人</strong><span id="enemy-team-name">敌方</span><span class="score-track" aria-hidden="true"><i></i></span></div>
+      <div id="score-note" hidden></div>
+    </section>
+
+    <section class="timeline-panel" aria-label="行动顺序">
+      <section id="tutorial-panel" class="tutorial-panel" aria-label="新手教程" hidden>
+        <header class="tutorial-heading"><div><span id="tutorial-progress" class="tutorial-progress">1/4</span><strong id="tutorial-title">移动</strong></div><div class="tutorial-tools"><button id="tutorial-retry-button" type="button" aria-label="重来当前教学">重来</button><button id="tutorial-exit-button" type="button" aria-label="退出教程">退出</button></div></header>
+        <div class="tutorial-body"><div class="tutorial-copy" role="status" aria-live="polite"><p id="tutorial-instruction"></p><small id="tutorial-detail" hidden></small></div><button id="tutorial-next-button" type="button" class="primary-button" hidden>继续</button></div>
+        <div id="tutorial-recovery" class="tutorial-recovery" role="status" aria-live="polite" hidden><span data-recovery="3">3刻</span><span data-recovery="2">2刻</span><span data-recovery="1">1刻</span><span data-recovery="0">可行动</span></div>
+      </section>
+      <div class="timeline-caption"><span id="timeline-title">行动顺序</span><small id="timeline-note" hidden></small></div>
+      <div id="timeline" class="timeline" aria-label="六人行动顺序"></div>
+      <div id="pve-intent" class="pve-intent" role="status" aria-live="polite" hidden><div class="pve-intent-current"><strong id="pve-intent-name">岑伤</strong><span id="pve-intent-time"></span></div><div class="pve-intent-guide"><p id="pve-intent-hint"></p><small id="pve-intent-next" hidden></small></div></div>
+    </section>
+
+    <main class="clock-layout">
+      <section class="arena" aria-label="双柱竞技场">
+        <div class="arena-heading" hidden><strong id="turn-label"></strong><span id="zone-caption"></span></div>
+        <div class="arena-toolbar">
+          <div id="action-ribbon" class="action-ribbon" data-side="player" role="status" aria-live="polite"><span class="ribbon-text">选一名角色</span></div>
+          <button id="camera-button" class="camera-button" aria-label="调整视角" aria-controls="camera-popover" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3 7 4-7 4-7-4 7-4ZM3 10l7 4 7-4M3 13l7 4 7-4"/></svg><span>视角</span></button>
+        </div>
+        <div id="camera-popover" class="camera-popover" role="region" aria-label="调整视角" hidden>
+          <div class="camera-presets" role="group" aria-label="预设视角"><button type="button" data-camera-preset="default" aria-pressed="true">斜视</button><button type="button" data-camera-preset="top" aria-pressed="false">俯视</button><button type="button" data-camera-preset="reverse" aria-pressed="false">反向</button></div>
+          <label class="camera-range" for="camera-angle"><span>旋转</span><input id="camera-angle" type="range" min="0" max="360" step="1" value="28"></label>
+          <label class="camera-range" for="camera-tilt"><span>俯仰</span><input id="camera-tilt" type="range" min="28" max="78" step="1" value="48"></label>
+          <button id="camera-reset" class="camera-reset" type="button">复位</button>
+        </div>
+        <div class="arena-stage">
+          <div class="board-shell">
+            <div id="board" class="board" role="grid" aria-label="九列七行双柱竞技场"></div>
+            <div id="status-layer" class="status-layer" aria-label="角色状态"></div>
+            <svg id="connection-layer" class="connection-layer" aria-hidden="true"></svg>
+            <div id="motion-layer" class="motion-layer" aria-hidden="true"></div>
+            <div id="combat-cue" class="combat-cue" aria-hidden="true" hidden></div>
+            <div id="round-overlay" class="round-overlay" aria-hidden="true" hidden></div>
+          </div>
+        </div>
+        <p id="board-note" class="board-note" hidden></p>
+      </section>
+
+      <aside class="command-panel" aria-label="当前角色操作">
+        <div id="actor-tabs" class="actor-tabs" role="group" aria-label="我方角色"></div>
+        <div class="selected-heading" hidden><div><strong id="selected-name"></strong><span id="selected-state"></span></div></div>
+        <div class="skill-area"><div id="skill-list" class="skill-list" role="group" aria-label="角色技能"></div><button id="info-button" class="skill-info-button" aria-label="查看技能详情"><strong>详情</strong></button></div>
+        <div class="selection-row" hidden><div id="target-options" class="target-options" role="group" aria-label="可选目标" hidden></div><p id="selection-summary" class="selection-summary" aria-live="polite"></p><button id="cancel-button" class="quiet-button" hidden>取消</button></div>
+        <div class="command-buttons" aria-label="当前行动"><button id="move-button" class="secondary-button">移动</button><button id="confirm-button" class="primary-button" disabled hidden>确认</button><button id="wait-button" class="secondary-button">等待</button></div>
+        <p class="command-footnote" hidden></p>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="roster-dialog" class="modal roster-modal" aria-labelledby="roster-title">
+    <header class="roster-heading">
+      <h1 id="roster-title">选3人</h1>
+      <div class="roster-mode-tabs" role="tablist" aria-label="选择玩法"><button type="button" role="tab" data-roster-mode="standard" aria-selected="true">竞技场</button><button type="button" role="tab" data-roster-mode="pve" aria-selected="false">副本</button></div>
+    </header>
+    <div id="pve-roster-boss" class="pve-roster-boss" hidden><span class="pve-boss-emblem" aria-hidden="true"><img data-portrait="censhang" alt="" hidden><span>岑</span></span><div><small>九老洞</small><strong>岑伤</strong></div><span id="roster-hint">你操控1人，队友自动行动</span></div>
+    <div id="roster-slots" class="roster-slots" aria-label="已选阵容"></div>
+    <div id="roster-grid" class="roster-grid" role="group" aria-label="选择三种心法"></div>
+    <p id="roster-note" class="roster-note" role="status" aria-live="polite"></p>
+    <div class="roster-actions"><button id="tutorial-start-button" class="secondary-button tutorial-entry">新手教程</button><button id="reroll-team-button" class="secondary-button" hidden>换队友</button><button id="configure-talents-button" class="secondary-button">奇穴</button><button id="start-match-button" class="primary-button" disabled>开始战斗</button></div>
+  </dialog>
+
+  <dialog id="talent-dialog" class="modal talent-modal" aria-labelledby="talent-title">
+    <header class="modal-heading"><h2 id="talent-title">奇穴</h2><button id="talent-back" class="close-button" aria-label="返回选人">×</button></header>
+    <div id="talent-role-tabs" class="talent-role-tabs" role="tablist" aria-label="选择心法"></div>
+    <div class="talent-section-tabs" role="tablist" aria-label="奇穴类别"><button type="button" role="tab" data-talent-section="core" aria-selected="true"><span>核心</span><strong>1/1</strong></button><button type="button" role="tab" data-talent-section="pool" aria-selected="false"><span>混池</span><strong>3/3</strong></button></div>
+    <div id="talent-options" class="talent-options" role="group"></div>
+    <div id="talent-selection" class="talent-selection" aria-label="已选奇穴"></div>
+    <p id="talent-notice" class="talent-notice" role="status" aria-live="polite"></p>
+    <footer class="talent-actions"><button id="talent-recommend" class="secondary-button">推荐搭配</button><button id="talent-save" class="primary-button">保存奇穴</button></footer>
+    <a id="talent-source-link" class="talent-source-link" href="https://www.jx3box.com/talent/" target="_blank" rel="noopener noreferrer">JX3BOX 原奇穴 · 效果已按本作改编</a>
+  </dialog>
+
+  <dialog id="help-dialog" class="modal help-modal">
+    <header class="modal-heading"><h2>怎么玩</h2><button class="close-button" data-close="help-dialog" aria-label="关闭玩法">×</button></header>
+    <div id="help-content" class="help-content"></div>
+    <button class="primary-button modal-action" data-close="help-dialog">知道了</button>
+  </dialog>
+
+  <dialog id="menu-dialog" class="modal menu-modal">
+    <header class="modal-heading"><h2>设置</h2><button class="close-button" data-close="menu-dialog" aria-label="关闭设置">×</button></header>
+    <div class="menu-actions"><button id="speed-button" class="secondary-button">动画：正常</button><button id="input-mode-button" class="secondary-button">点目标就出招</button><button id="restart-button" class="secondary-button" hidden>重新选人</button></div>
+    <div class="mode-options"><button data-mode="standard" class="mode-option"><strong>竞技场</strong></button><button data-mode="pve" class="mode-option"><strong>副本 · 岑伤</strong></button><button data-mode="tutorial" class="mode-option tutorial-mode-option"><strong>新手教程</strong></button></div>
+  </dialog>
+
+  <dialog id="info-dialog" class="modal info-modal"><header class="modal-heading"><h2 id="info-title">角色详情</h2><button class="close-button" data-close="info-dialog" aria-label="关闭详情">×</button></header><div id="info-content" class="info-content"></div></dialog>
+  <dialog id="log-dialog" class="modal log-modal"><header class="modal-heading"><h2>战斗记录</h2><button class="close-button" data-close="log-dialog" aria-label="关闭记录">×</button></header><div id="log-content" class="log-content" role="log"></div></dialog>
+  <dialog id="result-dialog" class="modal result-modal"><header class="modal-heading" hidden><span class="eyebrow">本局结束</span></header><h2 id="result-title">对局结束</h2><p id="result-text" class="modal-lead"></p><div id="result-stats" class="result-stats"></div><div class="result-actions"><button id="replay-button" class="primary-button">再来一局</button><button id="review-button" class="secondary-button">查看棋盘</button></div></dialog>
+  <div id="tutorial-mask" class="tutorial-mask" hidden><svg class="tutorial-mask-svg" aria-hidden="true" focusable="false"><path id="tutorial-mask-shade" class="tutorial-mask-shade" fill-rule="evenodd"></path><g id="tutorial-mask-rings"></g><g id="tutorial-mask-readonly"></g></svg><div id="tutorial-hotspots" class="tutorial-hotspots"></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./clock.js"></script>
+</body>
+</html>

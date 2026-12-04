@@ -1,0 +1,449 @@
+/* 名剑棋 — a pale stone arena framed by quiet ink-blue controls. */
+:root {
+  --bg: #111d2a;
+  --panel: #1a2939;
+  --panel-light: #25374a;
+  --line: #3b4e60;
+  --text: #edf1f3;
+  --muted: #a4b4c4;
+  --jade: #81d7c5;
+  --coral: #f2aa88;
+  --gold: #e6c78d;
+  --radius: 12px;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color-scheme: dark;
+  background: var(--bg);
+}
+body {
+  background: radial-gradient(ellipse at 20% 0, #28405780, transparent 60%), #111d2a;
+}
+.clock-app { max-width: 1500px; }
+.clock-header { border: 0; }
+.clock-brand { gap: 9px; }
+.clock-brand .brand-mark {
+  width: 31px;
+  height: 37px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--gold);
+}
+.clock-brand .brand-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: #e6c78d12;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clock-brand > strong {
+  font-family: "Songti SC", "Noto Serif SC", SimSun, serif;
+  font-size: 29px;
+  letter-spacing: .16em;
+  color: #f4f0e7;
+}
+.quiet-button { color: #c4d0db; }
+.quiet-button:hover { background: #ffffff0c; color: #fff; }
+.clock-scoreboard {
+  background: #1b2b3d;
+  border-color: #41536666;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.score-team strong { font-family: inherit; font-weight: 600; }
+.score-track { background: #8daec333; }
+.goal-note { color: #dae2e8; }
+.clock-progress .current-tick { color: #acbdcd; }
+.timeline-caption > span { color: #b9c8d5; }
+.timeline-group {
+  border-color: transparent;
+  background: #0b152033;
+  border-radius: 6px;
+}
+.timeline-group[data-delay="0"] { background: #31475965; border-color: #91b9bc44; }
+.timeline-group-time { color: #9fb1c3; }
+.timeline-group[data-delay="0"] .timeline-group-time { color: #e7eee9; }
+.timeline-unit { background: #203b40; border-color: #4c858280; color: #b2eddd; }
+.timeline-unit.enemy { background: #453738; border-color: #b5826b80; color: #f7c3a7; }
+.timeline-unit.ready { background: #2c4b4c; box-shadow: inset 0 -2px 0 #85c9bb; }
+.timeline-unit.enemy.ready { background: #503f3c; box-shadow: inset 0 -2px 0 #d4967e; }
+.timeline-unit.selected { border-color: #efdbb4; background: #3b5056; }
+.timeline-unit.dead { background: #26313d; border-color: #516171; }
+.actor-tab .xinfa-icon, .timeline-unit .xinfa-icon { border-color: #c3d0d080; }
+.arena {
+  position: relative;
+  padding: 8px 10px 0;
+  gap: 0;
+  border: 1px solid #dfe5e9;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 35%, #f2f4f4 0, #dde3e7 70%, #cbd5dd 100%);
+  box-shadow: 0 6px 24px #020a1324;
+}
+.arena::after { content: none; }
+.arena:has(.camera-popover:not([hidden])) { overflow: visible; z-index: 30; }
+.arena-stage { padding: 0 2px 6px; }
+.arena-toolbar {
+  position: relative;
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  z-index: 12;
+}
+.arena-toolbar .action-ribbon {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  max-height: 34px;
+  padding: 5px 9px;
+  background: #f6f8f8bf;
+  border: 0;
+  border-left: 3px solid #3b8a7d;
+  border-radius: 2px;
+  box-shadow: none;
+  color: #2b4353;
+  font-size: 14px;
+}
+.arena-toolbar .action-ribbon[data-side="enemy"] { border-left-color: #bb7155; }
+.arena-toolbar .action-ribbon[data-side="neutral"] { border-left-color: #8b8d9c; }
+.arena-toolbar .action-ribbon .ribbon-text,
+.arena-toolbar .action-ribbon .ribbon-title { color: #2b4353; }
+.camera-button {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #385568;
+  font-size: 14px;
+  font-weight: 550;
+}
+.camera-button svg { width: 19px; height: 19px; stroke-width: 1.6; }
+.camera-button:hover, .camera-button[aria-expanded="true"] { background: #44667f17; color: #18374c; }
+.camera-popover {
+  position: absolute;
+  top: 53px;
+  right: 10px;
+  z-index: 70;
+  width: min(270px, calc(100% - 20px));
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #647f95;
+  border-radius: 9px;
+  background: #172737f5;
+  box-shadow: 0 12px 35px #0c1b3450;
+  color: #e6edf3;
+  backdrop-filter: blur(12px);
+}
+.camera-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.camera-presets button {
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #41586c;
+  border-radius: 5px;
+  background: #25394b;
+  font-size: 14px;
+}
+.camera-presets button[aria-pressed="true"] { background: #486369; border-color: #a2d7c8; color: #effcf4; }
+.camera-range { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+.camera-range input { width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: #aad8d0; cursor: pointer; }
+.camera-reset { min-height: 40px; padding: 4px; border-top: 1px solid #3e5567; color: #c1d0db; font-size: 14px; }
+.camera-reset:hover { background: #ffffff08; }
+.command-panel, .clock-app[data-lineup="xinfa"] .command-panel {
+  background: #192b3c;
+  border-color: #44596b80;
+  box-shadow: none;
+  border-radius: 10px;
+}
+.actor-tab, .clock-app[data-lineup="xinfa"] .actor-tab { color: #d0dce5; background: #223648; border-color: #4c637580; }
+.actor-tab.ready, .clock-app[data-lineup="xinfa"] .actor-tab.ready { background: #25414b; border-color: #5c938d; box-shadow: inset 0 -2px 0 #6caaa580; }
+.actor-tab.selected, .clock-app[data-lineup="xinfa"] .actor-tab.selected { background: #3d505b; border-color: #d9c9a1; box-shadow: inset 0 -2px 0 #e6c78d; }
+.actor-tab.unavailable, .clock-app[data-lineup="xinfa"] .actor-tab.unavailable { background: #192b3b; color: #afbfce; }
+.actor-tab .actor-ready, .clock-app[data-lineup="xinfa"] .actor-tab .actor-ready { color: #a9bfcc; }
+.actor-tab.ready .actor-ready, .clock-app[data-lineup="xinfa"] .actor-tab.ready .actor-ready { color: #cae8db; }
+.actor-tab .actor-hp, .clock-app[data-lineup="xinfa"] .actor-tab .actor-hp { background: #132635; }
+.skill-info-button, .clock-app[data-lineup="xinfa"] .skill-info-button { background: #1b3042; border-color: #627a8c66; color: #b8ccda; }
+.skill-info-button:hover { background: #284258; border-color: #a0b8c6; }
+.skill-card, .clock-app[data-lineup="xinfa"] .skill-card {
+  background: #25394b;
+  border-color: #526a7b99;
+  box-shadow: none;
+  border-radius: 6px;
+}
+.skill-card:hover, .clock-app[data-lineup="xinfa"] .skill-card:hover { background: #31495d; border-color: #8fa7b8; }
+.skill-card .skill-name, .clock-app[data-lineup="xinfa"] .skill-name { color: #f0f3f5; }
+.skill-card .skill-summary, .clock-app[data-lineup="xinfa"] .skill-summary { color: #bfcfdb; }
+.skill-card .skill-art { border-color: #d2d8d555; box-shadow: 0 1px 3px #0005; }
+.time-chip { color: #e4c78f; }
+.cooldown-chip { color: #9fb9cc; }
+.skill-card.selected, .clock-app[data-lineup="xinfa"] .skill-card.selected {
+  border-color: #efcf95;
+  background: #3b4e5a;
+  box-shadow: inset 0 0 0 1px #e9ca9540;
+}
+.skill-card.unavailable, .clock-app[data-lineup="xinfa"] .skill-card.unavailable { background: #1a2d3f; border-color: #3f5568; opacity: .56; }
+.clock-app[data-lineup="xinfa"] .skill-burst:not(.unavailable) { background: #443e3e; border-color: #b09770; }
+.clock-app[data-lineup="xinfa"] .skill-mobility:not(.unavailable) { background: #24464c; border-color: #699b9f; }
+.clock-app[data-lineup="xinfa"] .skill-burst.selected,
+.clock-app[data-lineup="xinfa"] .skill-mobility.selected { background: #4f5758; border-color: #efcf95; box-shadow: inset 0 0 0 1px #e9ca9540; }
+.selection-row { border-top-color: #4d647566; }
+.selection-summary { color: #d3dfe8; }
+.selection-summary > span { color: #acc2d2; }
+.primary-button { background: #e4c995; border-color: #f4dcaa; color: #243343; box-shadow: inset 0 1px 0 #fff6; border-radius: 6px; }
+.primary-button:hover { background: #f2d9a7; }
+.primary-button:disabled { background: #3d4f5f; border-color: #526778; color: #a7b7c6; }
+.secondary-button { background: #263c50; border-color: #526d82; color: #d9e5ed; border-radius: 6px; }
+.secondary-button:hover { background: #345069; border-color: #9bb6c9; }
+.secondary-button.selected, .secondary-button.active { background: #3b6065; border-color: #8bc2b8; color: #e2f6ed; }
+.target-option { background: #2c4c52; border-color: #72b8ab; color: #e4f7ef; }
+.target-option.enemy { background: #564143; border-color: #c49479; color: #ffe4d3; }
+.target-option > small { color: #c5e9db; }
+.target-option.enemy > small { color: #f4ceb3; }
+.modal {
+  background: radial-gradient(ellipse at 10% 0, #2c435b66, transparent 60%), #1b2b3c;
+  border-color: #647b90;
+  box-shadow: 0 28px 90px #030a16b3;
+  border-radius: 12px;
+  scrollbar-color: #637e91 #1b2b3c;
+}
+.modal::backdrop { background: #0b1422b8; backdrop-filter: blur(7px); }
+.modal-heading h2, .roster-heading h1 { color: #f3eee3; }
+.close-button { border-color: #597286; color: #cfdee8; }
+.roster-slot { background: #132334; border-color: #6c8b9899; color: #d6e2e9; }
+.roster-slot.empty { border-color: #6c879764; color: #91a8ba; }
+.roster-slot [data-remove-xinfa] { color: #b0c4d2; }
+.roster-slot .xinfa-icon { border-color: #c3d3d6; }
+.roster-card { background: #24384b; border-color: #526b7f; box-shadow: none; border-radius: 7px; }
+.roster-card > strong { color: #f0f2f4; }
+.roster-card > .xinfa-icon { background: #152638; box-shadow: 0 2px 7px #07101a50; }
+.roster-card > .short-role { color: #bdccd8; }
+.roster-card:not(:disabled):hover { background: #30485d; border-color: #a4bccd; }
+.roster-card.selected { background: #3b4d59; border-color: #e3c798; box-shadow: inset 0 0 0 1px #e3c79830; }
+.roster-card.selected::after { background: #e3c798; border-color: #ecd5ad; color: #263749; }
+.roster-note { color: #b8cad8; }
+.mode-options, .help-details, .help-content details { border-color: #526b7d66; }
+.mode-option { border-color: #587286; background: #273d50; }
+.mode-option strong { color: #e6eef3; }
+.modal-lead, .help-content > p, .help-content > section > p, .info-content { color: #bfceda; }
+.info-content h3, .info-content strong, .info-content b, .help-content > section > h3 { color: #e4edf3; }
+.info-unit > span:last-child { background: #264450; border-color: #678f9866; color: #d2e9e7; }
+.info-unit small, .info-metrics small { color: #adbfce; }
+.info-statuses { background: #b99a5421; color: #e1d5b7; }
+.info-metrics, .rule-metrics { background: #132738; border-color: #607b8e55; }
+.info-metrics > span + span, .rule-metrics > span + span { border-color: #607b8e44; }
+.info-metrics strong, .rule-metrics strong { color: #e7d1aa; }
+.help-steps > span { background: #2c4656; border-color: #79949f77; color: #e3eade; }
+.help-details > summary, .help-content summary, .rule-metrics small { color: #b9cad7; }
+.help-details > ul { color: #adbfce; }
+.log-content p { border-color: #5d758744; color: #c7d6df; }
+.toast { background: #16293cf5; border-color: #849dad; color: #edf4f6; }
+.combat-cue { background: #1b2d3ee8; border-color: #90a4b2; color: #ecf2f5; }
+
+@media (max-width: 760px) {
+  .clock-app { padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); }
+  .clock-brand { gap: 6px; }
+  .clock-brand .brand-mark { width: 21px; height: 28px; }
+  .clock-brand > strong { font-size: 23px; letter-spacing: .12em; }
+  .header-tools { gap: 1px; }
+  .header-tools .quiet-button { padding: 4px 8px; font-size: 14px; }
+  .clock-scoreboard { border-radius: 7px; }
+  .arena { padding: 1px 5px 0; border-radius: 9px; }
+  .arena-toolbar { gap: 3px; flex-basis: 44px; }
+  .arena-toolbar .action-ribbon { font-size: 13px; min-height: 27px; max-height: 28px; padding: 4px 6px; }
+  .arena-toolbar .action-ribbon .ribbon-text, .arena-toolbar .action-ribbon .ribbon-title { font-size: 13px; }
+  .camera-button { min-width: 61px; min-height: 44px; padding: 2px 5px; gap: 4px; }
+  .camera-button svg { width: 17px; height: 17px; }
+  .camera-popover { top: 46px; right: 5px; width: min(260px, calc(100% - 10px)); }
+  .arena-stage { padding: 0 0 4px; }
+  .command-panel, .clock-app[data-lineup="xinfa"] .command-panel { border-radius: 8px; }
+  .target-option > span, .target-option > strong { font-size: 14px; }
+  .target-option > small { font-size: 12px; }
+  .roster-card { border-radius: 6px; }
+}
+
+@media (min-width: 600px) and (max-height: 550px) and (orientation: landscape) {
+  .arena-toolbar { flex-basis: 44px; }
+  .camera-popover { top: 46px; padding: 7px; gap: 2px; }
+  .camera-reset { min-height: 44px; }
+}
+
+/* Selection uses the same modeled figurines, with short role text alongside. */
+.roster-card{grid-template-columns:82px minmax(0,1fr);grid-template-rows:24px 20px 1fr;min-height:148px;padding:12px 10px;column-gap:9px;overflow:hidden}
+.roster-figurine{position:relative;grid-column:1;grid-row:1/-1;align-self:stretch;display:grid;place-items:center;min-height:118px;border-radius:6px;background:radial-gradient(ellipse at 50% 35%,#f3f3e6,#b4c4c7);overflow:hidden;pointer-events:none}
+.roster-figurine>img[data-portrait]{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.roster-figurine>.xinfa-icon{width:32px;height:32px;border-radius:50%;border:1px solid #78919e}
+.roster-figurine:has(img[data-portrait]:not([hidden]))>.xinfa-icon{visibility:hidden}
+.roster-card>strong{grid-column:2;grid-row:1;font-size:17px;z-index:1;letter-spacing:0}
+.roster-card>.sect{grid-column:2;grid-row:2;font-size:12px;line-height:18px}
+.roster-card>.short-role{grid-column:2;grid-row:3;margin-top:4px;font-size:13px;line-height:20px;align-self:start;min-height:0}
+@media(max-width:760px){
+ .roster-card{grid-template-columns:60px minmax(0,1fr);grid-template-rows:20px 17px 1fr;min-height:102px;padding:7px 6px;column-gap:6px;row-gap:1px}
+ .roster-figurine{min-height:88px;border-radius:4px}
+ .roster-card>strong{font-size:15px;line-height:20px}
+ .roster-card>.sect{font-size:11px;line-height:16px;white-space:nowrap}
+ .roster-card>.short-role{font-size:12px;line-height:16px;white-space:normal;margin-top:2px;min-height:0}
+ .roster-card.selected::after{top:4px;right:4px}
+}
+@media(max-width:760px) and (max-height:700px){
+ .roster-modal{padding:11px;max-height:calc(100dvh - 12px)}
+ .roster-grid{gap:5px}.roster-card{min-height:95px;padding:5px;grid-template-columns:56px minmax(0,1fr);column-gap:5px}
+ .roster-figurine{min-height:82px}.roster-card>strong{font-size:14px}.roster-card>.short-role{font-size:11px;line-height:15px}
+}
+@media(min-width:600px) and (max-height:550px) and (orientation:landscape){
+ .roster-card{grid-template-columns:50px minmax(0,1fr);min-height:86px;padding:6px;gap:1px 6px}
+ .roster-figurine{min-height:74px}.roster-card>strong{font-size:14px}.roster-card>.short-role{font-size:11px;line-height:15px}
+}
+
+/* Portrait phones give the battlefield the space saved by a two-row skill bar. */
+@media (max-width:760px) and (orientation:portrait) {
+  #clock-app.clock-app {
+    grid-template-rows:30px 30px 42px minmax(0,1fr);
+    gap:3px;
+  }
+  #clock-app .clock-header { min-height:0; }
+  #clock-app .header-tools .quiet-button { min-height:30px; padding:3px 8px; }
+  #clock-app .clock-scoreboard { padding:3px 7px; column-gap:8px; }
+  #clock-app .score-team { grid-template-rows:18px 2px; gap:2px 5px; }
+  #clock-app .score-team > strong { font-size:18px; line-height:18px; }
+  #clock-app .score-team > span:not(.score-track) { font-size:12px; line-height:18px; }
+  #clock-app .clock-progress { flex-direction:row; align-items:center; gap:6px; min-width:0; }
+  #clock-app .goal-note { font-size:12px; line-height:18px; }
+  #clock-app .clock-progress .current-tick { font-size:12px; line-height:18px; }
+  #clock-app .timeline { gap:4px; }
+  #clock-app .timeline-group { padding:1px 2px; gap:1px; }
+  #clock-app .timeline-group-time { font-size:11px; line-height:12px; }
+  #clock-app .timeline-group .timeline-unit {
+    flex-direction:row;
+    min-height:24px;
+    padding:1px 0;
+    gap:3px;
+  }
+  #clock-app .timeline-group .timeline-unit .xinfa-icon,
+  #clock-app .timeline-group .timeline-unit > svg { width:16px; height:16px; flex-basis:16px; }
+  #clock-app .timeline-group .timeline-unit > span,
+  #clock-app .timeline-group .timeline-unit .timeline-name { font-size:12px; line-height:16px; }
+  #clock-app .clock-layout { gap:4px; }
+  #clock-app[data-lineup="xinfa"] .command-panel { padding:4px 5px; gap:4px; }
+  #clock-app[data-lineup="xinfa"] .skill-info-button { top:4px; right:5px; }
+  #clock-app[data-lineup="xinfa"] .skill-list[data-count="6"] {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:4px;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-list[data-count="6"] > .skill-card {
+    grid-column:auto;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:18px 16px 16px;
+    align-content:center;
+    min-height:66px;
+    height:66px;
+    padding:5px;
+    margin-top:0;
+    gap:2px 0;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-top {
+    grid-column:1;
+    grid-row:1;
+    min-height:18px;
+    padding-left:22px;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-art { left:6px; top:6px; width:16px; height:16px; }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-name {
+    font-size:14px;
+    line-height:18px;
+    overflow:visible;
+    text-overflow:clip;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-summary {
+    grid-column:1;
+    grid-row:2;
+    font-size:12px;
+    line-height:16px;
+    white-space:nowrap;
+    text-overflow:clip;
+    font-variant-numeric:tabular-nums;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-timings {
+    display:flex;
+    grid-column:1;
+    grid-row:3;
+    justify-content:space-between;
+    align-items:center;
+    gap:4px;
+    font-size:12px;
+    line-height:16px;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .time-chip,
+  #clock-app[data-lineup="xinfa"] .skill-card .cooldown-chip {
+    grid-column:auto;
+    grid-row:auto;
+    gap:2px;
+    font-size:12px;
+    line-height:16px;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .time-chip svg { display:block; width:12px; height:12px; flex-basis:12px; }
+  #clock-app[data-lineup="xinfa"] .skill-card .cooldown-chip svg,
+  #clock-app[data-lineup="xinfa"] .skill-card .time-word { display:none; }
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:700px) {
+  #clock-app[data-lineup="xinfa"] .skill-list[data-count="6"] > .skill-card {
+    min-height:62px;
+    height:62px;
+    padding:4px 5px;
+    gap:1px 0;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-art { top:5px; }
+}
+
+/* Taller phones spend excess arena whitespace on easier-to-read controls. */
+@media (max-width:760px) and (orientation:portrait) and (min-height:740px) {
+  #clock-app.clock-app { grid-template-rows:34px 36px 50px minmax(0,1fr); gap:4px; }
+  #clock-app .header-tools .quiet-button { min-height:34px; }
+  #clock-app .clock-scoreboard { padding:4px 7px; }
+  #clock-app .score-team { grid-template-rows:22px 2px; }
+  #clock-app .score-team > strong { font-size:21px; line-height:22px; }
+  #clock-app .goal-note, #clock-app .clock-progress .current-tick { font-size:13px; line-height:20px; }
+  #clock-app .timeline-group { gap:2px; padding:2px; }
+  #clock-app .timeline-group-time { font-size:12px; line-height:14px; }
+  #clock-app .timeline-group .timeline-unit { min-height:28px; }
+  #clock-app .timeline-group .timeline-unit .xinfa-icon,
+  #clock-app .timeline-group .timeline-unit > svg { width:18px; height:18px; flex-basis:18px; }
+  #clock-app .timeline-group .timeline-unit > span,
+  #clock-app .timeline-group .timeline-unit .timeline-name { font-size:13px; line-height:18px; }
+  #clock-app[data-lineup="xinfa"] .command-panel { padding:8px 6px; gap:6px; }
+  #clock-app[data-lineup="xinfa"] .actor-tabs { min-height:50px; padding-right:50px; }
+  #clock-app[data-lineup="xinfa"] .actor-tab { min-height:50px; height:50px; gap:3px; }
+  #clock-app[data-lineup="xinfa"] .actor-tab > span { font-size:14px; line-height:18px; }
+  #clock-app[data-lineup="xinfa"] .actor-tab .xinfa-icon { width:18px; height:18px; }
+  #clock-app[data-lineup="xinfa"] .actor-tab .actor-ready { font-size:12px; line-height:14px; }
+  #clock-app[data-lineup="xinfa"] .skill-info-button { top:8px; right:6px; width:44px; height:50px; }
+  #clock-app[data-lineup="xinfa"] .skill-list[data-count="6"] { gap:6px; }
+  #clock-app[data-lineup="xinfa"] .skill-list[data-count="6"] > .skill-card {
+    min-height:86px;
+    height:86px;
+    grid-template-rows:20px 18px 18px;
+    padding:8px 5px;
+    gap:5px 0;
+  }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-top { min-height:20px; }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-name { font-size:14px; line-height:20px; }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-art { top:11px; width:18px; height:18px; }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-summary { font-size:clamp(12px,3.333333vw,13px); line-height:18px; }
+  #clock-app[data-lineup="xinfa"] .skill-card .skill-timings,
+  #clock-app[data-lineup="xinfa"] .skill-card .time-chip,
+  #clock-app[data-lineup="xinfa"] .skill-card .cooldown-chip { font-size:12px; line-height:18px; }
+  #clock-app[data-lineup="xinfa"] .command-buttons > button { min-height:50px; height:50px; }
+  #clock-app[data-lineup="xinfa"] .command-panel.quick-targets .selection-row { min-height:50px; height:50px; }
+  #clock-app[data-lineup="xinfa"] .target-option,
+  #clock-app[data-lineup="xinfa"] .selection-row.has-target-options .quiet-button { min-height:50px; }
+}

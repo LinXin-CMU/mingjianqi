@@ -1,0 +1,95 @@
+.roster-modal .roster-actions{grid-template-columns:.8fr 1.8fr}
+.roster-modal[data-mode="pve"] .roster-actions{grid-template-columns:1fr .75fr 1.6fr}
+#configure-talents-button{border-color:#b99c69;color:#ecd5a1;background:#574b362b}
+.talent-modal{width:min(900px,calc(100vw - 32px));max-height:calc(100dvh - 24px);padding:22px;overflow:hidden}
+.talent-modal[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto auto;gap:12px}
+.talent-modal .modal-heading{margin:0;min-height:32px}
+.talent-modal .modal-heading h2{font-size:23px}
+.talent-role-tabs{display:flex;gap:6px;min-width:0}
+.talent-role-tabs button{position:relative;flex:1;min-width:0;min-height:40px;display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 9px;border:1px solid #52697b;border-radius:6px;background:#1b2e3e;color:#bccdd7;font-size:14px}
+.talent-role-tabs img{width:23px;height:23px;border-radius:50%}
+.talent-role-tabs [aria-selected="true"]{border-color:#e4c88e;background:#494a40;color:#f4e4be}
+.talent-role-tabs i{width:5px;height:5px;border-radius:50%;background:#efaa85;position:absolute;right:5px;top:5px}
+.talent-section-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;border-bottom:1px solid #64768766;padding-bottom:8px}
+.talent-section-tabs button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;border:0;border-radius:5px;background:#162b3c;color:#b4c8d4;font-size:16px}
+.talent-section-tabs strong{font-size:13px;font-variant-numeric:tabular-nums;padding:2px 6px;border-radius:4px;background:#102334;color:#a2b9c9}
+.talent-section-tabs [aria-selected="true"]{background:#e0c492;color:#2b3440}
+.talent-section-tabs [aria-selected="true"] strong{background:#a4895b;color:#fff6e3}
+.talent-options{min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:auto;overscroll-behavior:contain}
+.talent-options.core{min-height:215px}
+.talent-option{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0;min-height:104px;padding:14px;border:1px solid #536b7e;border-radius:7px;background:linear-gradient(145deg,#2d4356,#1b3041);text-align:left;color:#d7e3e8;cursor:pointer;touch-action:manipulation}
+.talent-option:hover{border-color:#a5bdc9;background:#314b60}
+.talent-option:focus-visible,.talent-role-tabs button:focus-visible,.talent-section-tabs button:focus-visible{outline:2px solid #f2d99c;outline-offset:-4px}
+.talent-option-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:none}
+.talent-option-head strong{font-size:17px;color:#e6eef0;font-weight:600}
+.talent-check{flex:none;width:19px;height:19px;border:1px solid #77919f;border-radius:4px;display:grid;place-items:center;font-size:14px;color:#283a44}
+.talent-effect{font-size:14px;line-height:1.55;color:#c0d0dc;overflow-wrap:anywhere}
+.talent-option.selected{border-color:#d7bb80;background:linear-gradient(145deg,#4f5148,#304249);box-shadow:inset 0 0 0 1px #d7bb8033}
+.talent-option.selected .talent-check{background:#e0c492;border-color:#e0c492}
+.talent-option.selected .talent-option-head strong{color:#ffe7b1}
+.talent-option.selected .talent-effect{color:#e1dfcf}
+.talent-options.core .talent-option{padding:19px;gap:20px;justify-content:center}
+.talent-options.core .talent-check{border-radius:50%}
+.talent-options.core .talent-option-head strong{font-size:20px}
+.talent-options.core .talent-effect{font-size:16px;line-height:1.65}
+.talent-selection{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;min-height:28px;padding-top:2px}
+.talent-selection span{border:1px solid #6d8795;border-radius:4px;padding:4px 8px;color:#c2d8e1;font-size:13px;line-height:1.25;background:#172b3b}
+.talent-selection .talent-selected-core{color:#f0d49b;border-color:#b99a64;background:#514834}
+.talent-notice{min-height:16px;margin:0;font-size:13px;line-height:16px;text-align:center;color:#f2bd9e}
+.talent-actions{display:grid;grid-template-columns:1fr 1.6fr;gap:9px}
+.talent-actions button{min-height:44px;font-size:15px;padding:8px}
+.talent-source-link{justify-self:center;font-size:12px;line-height:16px;color:#93afc0;text-decoration:none}
+.talent-source-link:hover{text-decoration:underline}
+.info-talents{margin:14px 0 20px;padding-top:8px;border-top:1px solid #536b7e80}
+.info-talents>h3{font-size:16px;color:#d9cbad;margin:8px 0}
+.info-talent{padding:10px 11px;margin:6px 0;border:1px solid #536b7e77;background:#172c3a;border-radius:6px}
+.info-talent strong{display:flex;align-items:center;gap:8px;font-size:15px;color:#dce8eb}
+.info-talent p{margin:5px 0 0;font-size:14px;line-height:1.6;color:#bbd0db}
+.info-talent.core{border-color:#b3965f88;background:#45473755}
+.info-talent.core strong{color:#e6cc98}
+.info-talent small{font-size:11px;line-height:16px;padding:0 5px;border:1px solid #b3965f77;border-radius:3px}
+.board-shell:not(.scene-active) .board{grid-template-columns:repeat(var(--board-columns,9),minmax(0,1fr));grid-template-rows:repeat(var(--board-rows,7),minmax(0,1fr))}
+#clock-app[data-mode="pve"] .board-shell:not(.scene-active){aspect-ratio:1;width:min(98%,calc(100cqh - 8px))}
+#clock-app[data-mode="pve"] .board-shell:not(.scene-active) .board{aspect-ratio:1}
+@media(max-width:760px){
+  .talent-modal{width:calc(100vw - 20px);height:min(660px,calc(100dvh - 20px));max-height:calc(100dvh - 20px);padding:13px}
+  .talent-modal[open]{gap:8px}
+  .talent-modal .modal-heading h2{font-size:20px}
+  .talent-role-tabs{gap:4px}
+  .talent-role-tabs button{min-height:36px;padding:4px 3px;gap:4px;font-size:13px}
+  .talent-role-tabs img{width:18px;height:18px}
+  .talent-section-tabs{gap:5px;padding-bottom:6px}
+  .talent-section-tabs button{min-height:36px;font-size:15px}
+  .talent-options{gap:6px;grid-auto-rows:1fr}
+  .talent-options.core{min-height:0;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+  .talent-options.pool{grid-template-rows:repeat(3,minmax(0,1fr))}
+  .talent-option{min-height:0;padding:9px 7px;gap:7px}
+  .talent-option-head strong{font-size:15px;line-height:20px}
+  .talent-check{width:16px;height:16px;font-size:12px}
+  .talent-effect{font-size:12px;line-height:1.45}
+  .talent-options.core .talent-option{padding:12px;gap:6px}
+  .talent-options.core .talent-option-head strong{font-size:17px}
+  .talent-options.core .talent-effect{font-size:14px;line-height:1.5}
+  .talent-selection{gap:4px;min-height:24px}
+  .talent-selection span{font-size:11px;padding:4px 5px}
+  .talent-notice{font-size:12px;min-height:15px;line-height:15px}
+  .talent-source-link{font-size:10px;line-height:13px}
+}
+@media(max-width:380px) and (max-height:680px){
+  .talent-modal{padding:10px}
+  .talent-modal[open]{gap:6px}
+  .talent-option{padding:7px 5px;gap:5px}
+  .talent-option-head strong{font-size:14px}
+  .talent-effect{font-size:12px;line-height:1.4}
+  .talent-role-tabs img{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .talent-modal{height:calc(100dvh - 16px);padding:10px 16px}
+  .talent-modal[open]{gap:5px}
+  .talent-options.core{min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr}
+  .talent-option{padding:8px;gap:5px}
+  .talent-options.core .talent-option{padding:10px;gap:8px}
+  .talent-options.core .talent-effect{font-size:14px}
+  .talent-selection,.talent-source-link{display:none}
+  .talent-notice:empty{display:none}
+}

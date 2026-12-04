@@ -1,0 +1,11 @@
+{
+  "name": "wenzhao-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A deterministic three-unit turn-based tactical arena prototype.",
+  "scripts": {
+    "check": "node --check dist/engine.js && node --check dist/app.js && node --check dist/combat-motion.js && node --check dist/combat-state.js && node --check dist/clock-engine.js && node --check dist/clock.js && node --check dist/xinfa-data.js && node --check dist/jx3box-resources.js && node --check dist/arena-scene.js && node --check dist/arena-vfx.js && node --check dist/arena-view.js && node --check dist/sect-figurines.js && node --check dist/canvas-toon-renderer.js && node --check dist/figurine-portraits.js && node --check dist/status-badges.js && node --check dist/pve-data.js && node --check dist/talent-data.js && node --check dist/talent-ui.js && node --check dist/tutorial-engine.js && node --check dist/tutorial-ui.js && node --check dist/tutorial-playback.js",
+    "test": "node qa-line-of-sight.mjs && node qa-immediate-move.mjs && node qa-cost-engine.mjs && node qa-cost-review.mjs && node qa-spatial.mjs && node qa-spatial-review.mjs && node qa-visual-spatial.mjs && node qa-simulation.mjs && node qa-clock-engine.mjs && node qa-xinfa-engine.mjs && node qa-five-skills.mjs && node qa-healer-finish.mjs && node qa-pve-engine.mjs && node qa-talents.mjs && node qa-field-mechanics.mjs && node qa-field-teams.mjs && node qa-dispel-boundaries.mjs && node qa-combat-playback.mjs && node qa-arena-view.mjs && node qa-tutorial.mjs"
+  }
+}
