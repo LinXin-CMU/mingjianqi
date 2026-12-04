@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import * as engine from './dist/clock-engine.js';
+import { getTutorialPlaybackPause } from './dist/tutorial-playback.js';
 
 const code = fs.readFileSync(new URL('./dist/clock.js', import.meta.url), 'utf8');
 const playback = code.slice(code.indexOf('function reveal(event)'), code.indexOf('function reset('));
@@ -30,7 +31,7 @@ function context(s, {enabled=true, blockConsume=false, blockCast=false, blockHit
     clearChoice(){},moving:false,render(){},toast(error){throw new Error(error);},stats:{skills:0,dealt:0,restored:0},
     selectedId:s.controlledId || 'p-taixu',isPve:()=>ctx.game.mode==='pve',ended:false,actionHistory:[],visibleLog:[],dyingIds:new Set(),motion,arenaScene,
     sideName:s=>s==='player'?'我方':'敌方',ensureSelection(){},scheduleAI(){},showResult(){},
-    getStatusBadges(){return[];},getClockActionState:engine.getClockActionState,getClockSkill:engine.getClockSkill,getClockMoveRange:engine.getClockMoveRange,pointInClockField:engine.pointInClockField,CLOCK_SKILLS:engine.CLOCK_SKILLS,XINFA_ROLES:engine.XINFA_ROLES,
+    getTutorialPlaybackPause,getStatusBadges(){return[];},getClockActionState:engine.getClockActionState,getClockSkill:engine.getClockSkill,getClockMoveRange:engine.getClockMoveRange,pointInClockField:engine.pointInClockField,CLOCK_SKILLS:engine.CLOCK_SKILLS,XINFA_ROLES:engine.XINFA_ROLES,
     walkPath(s,id,to){return[unit(s,id),to];},byId:id=>unit(ctx.game,id)};
   vm.createContext(ctx);vm.runInContext(playback,ctx);
   return {ctx,calls,gates};
