@@ -1,0 +1,123 @@
+/* A short instruction sits beside the action order; the board stays playable. */
+.tutorial-panel[hidden],#tutorial-next-button[hidden],#tutorial-detail[hidden],#tutorial-recovery[hidden],#tutorial-mask[hidden]{display:none}
+.roster-modal .roster-actions{grid-template-columns:1.1fr .7fr 1.7fr}
+.roster-modal[data-mode="pve"] .roster-actions{grid-template-columns:1.1fr .9fr .6fr 1.4fr}
+.tutorial-entry{border-color:#b69c6e;background:#3a4247;color:#f3dcae}
+.tutorial-entry:hover{border-color:#efd19b;background:#4b5152}
+.mode-options .tutorial-mode-option{grid-column:1/-1;border-color:#9b896a99}
+
+#clock-app[data-tutorial="true"]{grid-template-rows:48px 52px 104px minmax(0,1fr)}
+#clock-app[data-tutorial="true"] .timeline-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,1fr);gap:12px;align-items:stretch}
+#clock-app[data-tutorial="true"] .timeline-caption{display:none}
+#clock-app[data-tutorial="true"] #timeline{min-height:0;align-self:stretch}
+#clock-app[data-tutorial="true"] .timeline-group{justify-content:center}
+#clock-app[data-tutorial="true"] .timeline-group-time{font-size:14px;line-height:20px}
+#clock-app[data-tutorial="true"] .timeline-group .timeline-unit{min-height:38px}
+#clock-app[data-tutorial="true"] #actor-tabs{grid-template-columns:minmax(0,1fr)}
+#clock-app[data-tutorial="true"] .actor-tab{display:grid;grid-template-columns:auto minmax(25px,1fr) auto;min-height:44px;height:44px;gap:10px;padding:6px 10px}
+#clock-app[data-tutorial="true"] .actor-tab .actor-ready{font-size:13px}
+#clock-app[data-tutorial="true"] .skill-list[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#clock-app[data-tutorial="true"] .skill-list[data-count="2"]>.skill-card{margin-top:0;min-height:110px;height:auto}
+.tutorial-panel{position:relative;z-index:1002;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 10px;border:1px solid #e3c68c;border-radius:8px;background:linear-gradient(110deg,#35454a,#213447);color:#eef2ef;box-shadow:0 6px 24px #050e1c55}
+.tutorial-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.tutorial-heading>div:first-child{display:flex;align-items:center;gap:9px;min-width:0}
+.tutorial-progress{font-size:13px;line-height:20px;color:#c8b991;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tutorial-heading strong{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap}
+.tutorial-tools{display:flex;flex:none;gap:3px}
+.tutorial-tools button{min-height:36px;min-width:40px;padding:5px 6px;border:0;border-radius:5px;background:transparent;color:#bbccd6;font-size:14px;line-height:20px;touch-action:manipulation}
+.tutorial-tools button:hover{background:#ffffff0b;color:#fff}
+.tutorial-tools button:focus-visible,#tutorial-next-button:focus-visible,.tutorial-entry:focus-visible{outline:2px solid #f2d49a;outline-offset:2px}
+.tutorial-body{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;min-height:42px}
+.tutorial-copy{min-width:0;flex:1}
+#tutorial-instruction{margin:0;color:#f3eee2;font-size:15px;line-height:21px;text-wrap:pretty}
+#tutorial-detail{display:block;margin-top:2px;color:#aebfc9;font-size:13px;line-height:18px;text-wrap:pretty}
+#tutorial-next-button{flex:none;min-width:74px;min-height:44px;padding:7px 10px;font-size:14px}
+.tutorial-panel[data-phase="passed"]{border-color:#81c8b5;background:linear-gradient(110deg,#2d514d,#213b45)}
+.tutorial-panel[data-phase="passed"] .tutorial-progress{color:#a7ead5}
+.tutorial-panel[data-phase="failed"]{border-color:#d09c86;background:linear-gradient(110deg,#513f42,#293746)}
+.tutorial-panel[data-phase="failed"] #tutorial-detail{color:#edc5b0}
+.tutorial-panel[data-phase="watch"]{border-color:#d8b982;background:linear-gradient(110deg,#3a464b,#233447)}
+.tutorial-recovery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-height:22px;margin-top:3px}
+.tutorial-recovery>span{display:grid;place-items:center;min-height:22px;padding:1px 4px;border:1px solid #53667380;border-radius:4px;background:#152737;color:#9daeb8;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.tutorial-recovery>span.current{border-color:#f1d399;background:#ead09d;color:#283947;font-weight:700}
+.tutorial-recovery>span.elapsed{border-color:#568b7f70;background:#28483e;color:#8ec1b0}
+.tutorial-recovery>span[data-recovery="0"].current{border-color:#b4e7cf;background:#9ed9c0;color:#183d34}
+#clock-app[data-tutorial="true"][data-tutorial-pause="true"]{grid-template-rows:48px 52px 132px minmax(0,1fr)}
+.tutorial-mask{position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden}
+.tutorial-mask-svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.tutorial-mask-shade{fill:#06111fd1;pointer-events:fill;touch-action:none}
+.tutorial-hole-ring{fill:none;stroke:#f1d49a;stroke-width:2.5;pointer-events:none}
+.tutorial-cell-ring{fill:none;stroke:#ffe5a5;stroke-width:1.5;stroke-linejoin:round;pointer-events:none}
+.tutorial-readonly-hole{fill:transparent;stroke:#b9c8cc55;stroke-width:1;pointer-events:all;touch-action:none}
+.tutorial-hotspots{position:absolute;inset:0;pointer-events:none}
+.tutorial-hotspot{position:absolute;min-width:44px;min-height:44px;padding:0;border:0;border-radius:7px;background:transparent;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+.tutorial-hotspot:hover{background:#ffe4a922}
+.tutorial-hotspot:focus-visible{outline:3px solid #fff1cd;outline-offset:2px;background:#ffe4a922}
+#clock-app[data-tutorial="true"] .tutorial-focus{outline:2px solid #edce91;outline-offset:-2px;box-shadow:0 0 0 2px #edce9126,inset 0 0 13px #edce9112}
+#clock-app[data-tutorial="true"] .tutorial-focus:not(:disabled){animation:tutorial-glow 1.8s ease-in-out infinite}
+#clock-app[data-tutorial="true"] .cell.tutorial-cell{border-color:#e4ba64;background-image:linear-gradient(#edc46c66,#edc46c66);box-shadow:inset 0 0 0 2px #f3daa0;z-index:3}
+#clock-app[data-tutorial="true"] .cell.tutorial-cell::after{content:"";position:absolute;inset:18%;border:2px solid #ffe6a4;border-radius:3px;pointer-events:none}
+@keyframes tutorial-glow{50%{box-shadow:0 0 0 3px #edce913b,inset 0 0 16px #edce9124}}
+@media(prefers-reduced-motion:reduce){#clock-app[data-tutorial="true"] .tutorial-focus{animation:none!important}}
+
+@media(max-width:1050px){
+  #clock-app[data-tutorial="true"]{grid-template-rows:38px 44px 108px minmax(0,1fr)}
+  #clock-app[data-tutorial="true"][data-tutorial-pause="true"]{grid-template-rows:38px 44px 132px minmax(0,1fr)}
+  #clock-app[data-tutorial="true"] .timeline-panel{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:8px}
+  #clock-app[data-tutorial="true"] .skill-list[data-count="2"]>.skill-card{min-height:98px}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .roster-modal .roster-actions,.roster-modal[data-mode="pve"] .roster-actions{gap:5px}
+  .roster-modal .roster-actions>button{min-height:44px;font-size:14px;padding:6px 5px}
+  #clock-app[data-tutorial="true"]{grid-template-rows:30px 30px 140px minmax(0,1fr);gap:4px}
+  #clock-app[data-tutorial="true"] .timeline-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:92px 44px;gap:4px}
+  #clock-app[data-tutorial="true"][data-tutorial-pause="true"]{grid-template-rows:30px 30px 160px minmax(0,1fr)}
+  #clock-app[data-tutorial="true"][data-tutorial-pause="true"] .timeline-panel{grid-template-rows:112px 44px}
+  #clock-app[data-tutorial="true"] #timeline{height:44px;gap:5px}
+  #clock-app[data-tutorial="true"] .timeline-group{padding:1px 3px;gap:0}
+  #clock-app[data-tutorial="true"] .timeline-group-time{font-size:13px;line-height:16px}
+  #clock-app[data-tutorial="true"] .timeline-group .timeline-unit{min-height:24px;padding:2px 5px;gap:5px}
+  #clock-app[data-tutorial="true"] .timeline-group .timeline-unit .timeline-name{font-size:14px;line-height:18px}
+  #clock-app[data-tutorial="true"] #actor-tabs{min-height:36px;padding-right:39px}
+  #clock-app[data-tutorial="true"] .actor-tab{height:36px;min-height:36px;padding:4px 7px;gap:8px}
+  #clock-app[data-tutorial="true"] .actor-tab>span{font-size:14px;line-height:18px}
+  #clock-app[data-tutorial="true"] .actor-tab .actor-ready{font-size:13px;line-height:18px}
+  #clock-app[data-tutorial="true"] .skill-info-button{height:36px;top:4px;width:33px}
+  #clock-app[data-tutorial="true"][data-lineup="xinfa"] .skill-list[data-count="2"]{gap:5px}
+  #clock-app[data-tutorial="true"][data-lineup="xinfa"] .skill-list[data-count="2"]>.skill-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:20px 18px 18px;gap:2px;min-height:68px;height:68px;padding:4px 7px;align-content:center}
+  #clock-app[data-tutorial="true"] .skill-card .skill-top{grid-column:1;grid-row:1;min-height:20px;padding-left:24px}
+  #clock-app[data-tutorial="true"] .skill-card .skill-art{left:7px;top:6px;width:18px;height:18px}
+  #clock-app[data-tutorial="true"] .skill-card .skill-name{font-size:15px;line-height:20px}
+  #clock-app[data-tutorial="true"] .skill-card .skill-summary{grid-column:1;grid-row:2;font-size:13px;line-height:18px;overflow:visible}
+  #clock-app[data-tutorial="true"] .skill-card .skill-timings{display:flex;grid-column:1;grid-row:3;align-items:center;justify-content:space-between;gap:4px;font-size:12px;line-height:18px}
+  #clock-app[data-tutorial="true"] .skill-card .time-chip,#clock-app[data-tutorial="true"] .skill-card .cooldown-chip{font-size:12px;line-height:18px}
+  #clock-app[data-tutorial="true"] .skill-card .cooldown-chip svg{display:none}
+  #clock-app[data-tutorial="true"] .command-buttons>button{height:44px;min-height:44px;font-size:15px}
+  #clock-app[data-tutorial="true"] .command-panel.quick-targets .selection-row{height:44px;min-height:44px}
+  #clock-app[data-tutorial="true"] .target-option{height:44px;min-height:44px}
+  #clock-app[data-tutorial="true"] .target-option>span,#clock-app[data-tutorial="true"] .target-option>strong{font-size:14px}
+  .tutorial-panel{padding:3px 8px;gap:0;border-radius:6px}
+  .tutorial-heading{min-height:34px}
+  .tutorial-heading>div:first-child{gap:7px}
+  .tutorial-heading strong{font-size:15px;line-height:20px}
+  .tutorial-tools button{min-height:34px;padding:4px 5px}
+  .tutorial-body{min-height:48px;gap:7px}
+  #tutorial-instruction{font-size:14px;line-height:20px}
+  #tutorial-detail{margin-top:1px;font-size:12px;line-height:16px}
+  #tutorial-next-button{min-width:64px;padding:6px 8px;font-size:14px}
+  .tutorial-recovery{margin-top:2px;gap:3px;min-height:20px}
+  .tutorial-recovery>span{min-height:20px;font-size:12px;line-height:16px}
+  #clock-app[data-tutorial-pause="true"] .tutorial-heading{min-height:28px}
+  #clock-app[data-tutorial-pause="true"] .tutorial-tools button{min-height:28px}
+}
+@media(min-width:600px) and (max-height:550px) and (orientation:landscape){
+  #clock-app[data-tutorial="true"]{grid-template-rows:28px 30px 88px minmax(0,1fr);gap:4px}
+  #clock-app[data-tutorial="true"][data-tutorial-pause="true"]{grid-template-rows:28px 30px 110px minmax(0,1fr)}
+  #clock-app[data-tutorial="true"] .timeline-panel{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:7px}
+  #clock-app[data-tutorial="true"] .tutorial-heading{min-height:28px}
+  #clock-app[data-tutorial="true"] .tutorial-tools button{min-height:28px}
+  #clock-app[data-tutorial="true"] .tutorial-panel{padding:3px 8px;gap:0}
+  #clock-app[data-tutorial="true"] #tutorial-instruction{font-size:14px;line-height:19px}
+  #clock-app[data-tutorial="true"] #tutorial-detail{font-size:12px;line-height:16px}
+  #clock-app[data-tutorial="true"] .skill-list[data-count="2"]>.skill-card{min-height:64px;height:64px}
+}
